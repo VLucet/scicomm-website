@@ -90,7 +90,7 @@ export const siteData = {
   // ── About page ───────────────────────────────────────────────────────────
   about: {
     story: [
-      'As a ecologist and ornithologist, I am interested in bird movement through changing environments and in how anthropogenic forces shape avian populations.',
+      'As an ecologist and ornithologist, I am interested in bird movement through changing environments and in how anthropogenic forces shape avian populations.',
       'Passionate about open and reproducible science, I develop tools for researchers and managers, and teach computational methods.'
     ],
     team: [

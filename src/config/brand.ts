@@ -14,9 +14,10 @@
 
 export const brand = {
   // ── Site Identity ──────────────────────────────────────────────────────────
-  name: 'Birds On The Grid 🐦 🏙️', // Birds 🐦 Backpacks 🎒 & Big Cities 🏙️
+  name: 'Birds On The Grid', // alt idea: Birds, Backpacks & Big Cities
   name_short: 'Birds On The Grid - Val. Lucet',
   tagline: 'Birds are on the move. How do cities shape their journeys?',
+  description: 'Val Lucet, PhD student at Concordia University, studies the movement ecology of songbirds migrating through cities using miniaturized tracking tags and community science data.',
   url: 'https://example.com',
   locale: 'en_US',
 

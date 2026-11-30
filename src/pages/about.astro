@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Banner from '../components/Banner.astro';
-import CTA from '../components/CTA.astro';
 import { Image } from 'astro:assets';
 import { brand } from '../config/brand';
 import { siteData } from '../data/siteData';
@@ -22,10 +21,10 @@ const {
 } = Astro.props;
 ---
 
-<BaseLayout title="About Us" description={`Learn about ${brand.name} — our story, team, and commitment to quality service.`}>
+<BaseLayout title="About" description="About Val Lucet: ecologist, ornithologist and research software developer studying bird migration through urban areas at Concordia University.">
   <Header slot="header" />
 
-  <Banner title="About Us" />
+  <Banner title="About" />
 
   <!-- Story -->
   <section class="py-section">
@@ -78,7 +77,6 @@ const {
     </div>
   </section> -->
 
-  <!-- <CTA /> -->
 
   <Footer slot="footer" />
 </BaseLayout>

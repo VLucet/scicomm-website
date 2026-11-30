@@ -17,9 +17,7 @@ const { nav } = siteData;
       >
         {brand.name}
       </a>
-      <span class="rounded-full text-xs font-medium text-white/80 lg:hidden">
-        {siteData.license}
-      </span>
+
     </div>
 
     <!-- Desktop nav -->
@@ -36,7 +34,7 @@ const { nav } = siteData;
             <a
               href={href}
               class="rounded-md px-4 py-2.5 text-lg font-medium text-white/95 transition-colors hover:bg-white/10 hover:text-white"
-              aria-current="page"//{isActive ? "page" : undefined}
+              
               // class:list={[
               //   "rounded-md px-4 py-2.5 text-base font-medium transition-colors",
               //   isActive
@@ -60,12 +58,14 @@ const { nav } = siteData;
           </span>
         )
       }
-      <a
-        href={`tel:${siteData.phoneForTel}`}
-        class="text-base font-semibold text-white transition-colors hover:text-white/80"
-      >
-        {siteData.phoneFormatted}
-      </a>
+      {siteData.phoneForTel && (
+        <a
+          href={`tel:${siteData.phoneForTel}`}
+          class="text-base font-semibold text-white transition-colors hover:text-white/80"
+        >
+          {siteData.phoneFormatted}
+        </a>
+      )}
       <a
         href="/contact"
           class="inline-flex min-h-12 items-center rounded-md bg-accent px-6 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -123,12 +123,14 @@ const { nav } = siteData;
       </nav>
 
       <div class="mt-4 flex flex-col gap-3 border-t border-border pt-4 pb-6">
-        <a
-          href={`tel:${siteData.phoneForTel}`}
-          class="flex items-center gap-2 px-3 py-2 text-base font-semibold text-text"
-        >
-          {siteData.phoneFormatted}
-        </a>
+        {siteData.phoneForTel && (
+          <a
+            href={`tel:${siteData.phoneForTel}`}
+            class="flex items-center gap-2 px-3 py-2 text-base font-semibold text-text"
+          >
+            {siteData.phoneFormatted}
+          </a>
+        )}
         <a
           href="/contact"
           class="flex min-h-11 items-center justify-center rounded-md bg-accent px-5 py-3 mx-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90"

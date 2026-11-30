@@ -3,14 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Banner from '../components/Banner.astro';
-import CTA from '../components/CTA.astro';
 import { brand } from '../config/brand';
 import { siteData } from '../data/siteData';
 
-const { services } = siteData;
+const services: { title: string; description: string }[] = [];
 ---
 
-<BaseLayout title="Services" description={`Explore the full range of services offered by ${brand.name}. From repairs to remodeling, we do it all.`}>
+<BaseLayout title="Research" description="Research projects by Val Lucet on songbird migration, urban ecology and movement modelling.">
   <Header slot="header" />
 
   <Banner title="Research projects" />
@@ -18,9 +17,9 @@ const { services } = siteData;
   <section class="py-section">
     <div class="mx-auto max-w-site px-4 sm:px-6">
       <div class="mx-auto mb-10 max-w-2xl text-center lg:mb-14">
-        <h2 class="font-heading text-h2 font-bold uppercase text-text">🚧 Research projects (IN CONSTRUCTION) 🚧</h2>
+        <h2 class="font-heading text-h2 font-bold uppercase text-text">Research projects</h2>
         <p class="mt-3 text-text-muted leading-relaxed">
-          Here I will showcase the diverse projects I have been or currently am involved in.
+          A fuller overview of my projects is coming soon. In the meantime, see my publications on Google Scholar.
         </p>
       </div>
 
@@ -37,7 +36,6 @@ const { services } = siteData;
     </div>
   </section>
 
-  <!-- <CTA /> -->
 
   <Footer slot="footer" />
 </BaseLayout>

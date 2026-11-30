@@ -19,9 +19,9 @@ const segments = Astro.url.pathname
   <div class="mx-auto max-w-site px-4 sm:px-6">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" class="mb-0">
-      <ol class="flex flex-wrap items-center gap-1.5 text-sm text-primary-fg/60">
+      <ol class="flex flex-wrap items-center gap-1.5 text-sm text-text-muted">
         <li>
-          <a href="/" class="transition-colors hover:text-primary-fg">Home</a>
+          <a href="/" class="transition-colors hover:text-white">Home</a>
         </li>
         {segments.map(({ label, href, isLast }) => (
           <li class="flex items-center gap-1.5">
@@ -29,9 +29,9 @@ const segments = Astro.url.pathname
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
             {isLast ? (
-              <span aria-current="page" class="text-primary-fg">{label}</span>
+              <span aria-current="page" class="text-white">{label}</span>
             ) : (
-              <a href={href} class="transition-colors hover:text-primary-fg">{label}</a>
+              <a href={href} class="transition-colors hover:text-white">{label}</a>
             )}
           </li>
         ))}

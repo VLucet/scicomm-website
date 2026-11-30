@@ -24,7 +24,7 @@ interface Block {
 // Image/text sides alternate automatically (first block: image on the left).
 const blocks: Block[] = [
   {
-    heading: 'Birds populations are declining at an unprecedented rate in North America',
+    heading: 'Bird populations are declining at an unprecedented rate in North America',
     body: [
       'Birds face <strong class="text-primary">compounding threats</strong> from pesticides, climate change and human-induced habitat loss and urbanization',
       '<strong class="text-primary">Migratory</strong> songbirds are among the most affected',
@@ -37,7 +37,7 @@ const blocks: Block[] = [
     ctaHref: 'https://www.allaboutbirds.org/news/vanishing-1-in-4-birds-gone/',
   },
   {
-    heading: 'Cities have nuanced et significant effects on migration',
+    heading: 'Cities have nuanced and significant effects on migration',
     body: [
       'Bird habitat in cities (parks, backyards, etc) is known to be <strong class="text-primary">important stopover sites</strong> for migrating birds',
       'The artificial light cities emit at night <strong class="text-primary">affect bird behavior</strong> and is a strong predictor of stopover',
@@ -50,9 +50,9 @@ const blocks: Block[] = [
   {
     heading: 'To make better conservation decisions, we need higher resolution data and models',
     body: [
-      '<strong class="text-primary">Miniatuzied tracking technology</strong> now allow us to collect movement data <strong class="text-primary">at finer scales </strong>',
+      '<strong class="text-primary">Miniaturized tracking technology</strong> now allows us to collect movement data <strong class="text-primary">at finer scales </strong>',
       'Community science data offer <strong class="text-primary">large coverage at the cost of high bias</strong>',
-      'These new data sources and technology pose <strong class="text-primary">statistical modeling challenges</strong> while opening <strong class="text-primary">new possibilities for resarch</strong>'
+      'These new data sources and technology pose <strong class="text-primary">statistical modeling challenges</strong> while opening <strong class="text-primary">new possibilities for research</strong>'
     ],
     image: main_track ?? PLACEHOLDER, // swap for your own image
     imageAlt: 'Track of a single bird in migration',
@@ -80,12 +80,12 @@ const blocks: Block[] = [
             height={525}
             loading={i === 0 ? 'eager' : 'lazy'}
             decoding="async"
-            class="border-3 border-primary object-cover"
+            class="object-cover"
           />
         </div>
 
         {block.caption && (
-          <figcaption class="mt-2 text-sm italic leading-snug text-text-muted">
+          <figcaption class="mt-2 text-base italic leading-snug text-text-muted">
             {block.caption}
           </figcaption>
         )}
