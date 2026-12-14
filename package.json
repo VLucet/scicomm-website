@@ -39,9 +39,11 @@
     "astro": "^7.3.2",
     "astro-robots-txt": "^1.0.0",
     "tailwindcss": "^4.3.3"
+    
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
     "sharp": "^0.35.4"
-  }
+  },
+  "packageManager": "pnpm@12.23.0"
 }
