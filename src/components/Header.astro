@@ -3,9 +3,6 @@ import { brand } from "../config/brand";
 import { siteData } from "../data/siteData";
 
 const { nav } = siteData;
-// const strip = (p: string) =>
-//   p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
-// const currentPath = strip(Astro.url.pathname);
 ---
 
 <header class="sticky top-0 z-50 w-full border-b border-white/10 bg-dark backdrop-blur-sm" transition:persist>
@@ -13,39 +10,26 @@ const { nav } = siteData;
     <div class="flex flex-col gap-2">
       <a
         href="/"
-        class="font-heading text-2xl font-bold tracking-wide text-white transition-opacity hover:opacity-80"
+        class="font-heading text-2xl font-bold tracking-wide text transition-opacity hover:opacity-80"
       >
         {brand.name}
       </a>
-
     </div>
 
     <!-- Desktop nav -->
     <nav
-      class="hidden items-center gap-1 lg:flex"
+      class="hidden items-center gap-6 lg:flex"
       aria-label="Primary navigation"
     >
       {
-        nav.map(({ label, href }) => ( //{
-          // const isActive =
-          //   currentPath === href ||
-          //   (href !== "/" && currentPath.startsWith(href));
-          //return (
-            <a
-              href={href}
-              class="rounded-md px-4 py-2.5 text-lg font-medium text-white/95 transition-colors hover:bg-white/10 hover:text-white"
-              
-              // class:list={[
-              //   "rounded-md px-4 py-2.5 text-base font-medium transition-colors",
-              //   isActive
-              //     ? "bg-white/20 text-white"
-              //     : "text-white/80 hover:bg-white/10 hover:text-white",
-              // ]}
-            >
-              {label}
-            </a>
-          )) //;
-        //})
+        nav.map(({ label, href }) => (
+          <a
+            href={href}
+            class="nav-link py-2 text-lg font-medium transition-colors"
+          >
+            {label}
+          </a>
+        ))
       }
     </nav>
 
@@ -68,7 +52,7 @@ const { nav } = siteData;
       )}
       <a
         href="/contact"
-          class="inline-flex min-h-12 items-center rounded-md bg-accent px-6 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        class="inline-flex min-h-12 items-center rounded-md bg-accent px-6 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         Contact
       </a>
@@ -98,27 +82,16 @@ const { nav } = siteData;
     inert
   >
     <div class="border-t border-border bg-dark">
-      <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
+      <nav class="flex flex-col gap-2 px-4 pt-2" aria-label="Mobile navigation">
         {
-          nav.map(({ label, href }) => (//{
-            // const isActive =
-            //   currentPath === href ||
-            //   (href !== "/" && currentPath.startsWith(href));
-            // return (
-              <a
-                href={href}
-                class="rounded-md px-4 py-3.5 text-lg font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
-                // class:list={[
-                //   "rounded-md px-3 py-3 text-base font-medium transition-colors",
-                //   isActive
-                //     ? "bg-primary/10 text-white"
-                //     : "text-text-muted hover:text-text hover:bg-surface",
-                // ]}
-              >
-                {label}
-              </a>
-            ))// ;
-          //})
+          nav.map(({ label, href }) => (
+            <a
+              href={href}
+              class="nav-link w-fit py-2.5 text-lg font-medium transition-colors"
+            >
+              {label}
+            </a>
+          ))
         }
       </nav>
 
@@ -133,17 +106,50 @@ const { nav } = siteData;
         )}
         <a
           href="/contact"
-          class="flex min-h-11 items-center justify-center rounded-md bg-accent px-5 py-3 mx-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90"
+          class="mx-3 flex min-h-11 items-center justify-center rounded-md bg-accent px-5 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90"
         >
           Contact
         </a>
-
       </div>
     </div>
   </div>
 </header>
 
 <style>
+  /* ── Nav underline & accent color on hover & active page ────────────────── */
+  .nav-link {
+    position: relative;
+    background-color: transparent;
+    color: var(--color-text-muted, rgba(255, 255, 255, 0.75));
+    text-decoration: none;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link[aria-current="page"] {
+    background-color: transparent;
+    color: var(--color-accent);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
   /* ── Hamburger bars ─────────────────────────────────────────────────────── */
   .hamburger-box {
     display: flex;
@@ -190,8 +196,6 @@ const { nav } = siteData;
     overflow: hidden;
   }
 
-  /* Scoped display:grid overrides Tailwind's lg:hidden (layer conflict),
-     so we handle the desktop breakpoint here directly. */
   @media (min-width: 1024px) {
     .mobile-drawer {
       display: none;
@@ -199,6 +203,7 @@ const { nav } = siteData;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .nav-link::after,
     .hamburger-bar,
     .mobile-drawer {
       transition-duration: 0.01ms !important;
@@ -213,13 +218,9 @@ const { nav } = siteData;
     const menu = document.getElementById("mobile-menu") as HTMLElement;
     if (!header || !btn || !menu) return;
 
-    // Prevent duplicate listeners when transition:persist keeps the DOM
     if (header.dataset.headerInit === "true") return;
     header.dataset.headerInit = "true";
 
-    const ACTIVE = ["bg-primary/10", "text-primary"];
-    const INACTIVE_DT = ["text-text-muted", "hover:text-text"];
-    const INACTIVE_MB = ["text-text-muted", "hover:text-text", "hover:bg-surface"];
     const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
     const strip = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
 
@@ -267,47 +268,25 @@ const { nav } = siteData;
 
     function syncActiveLinks() {
       const path = strip(window.location.pathname);
-      const dtLinks = header.querySelectorAll('nav[aria-label="Primary navigation"] a');
-      const mbLinks = header.querySelectorAll("#mobile-menu nav a");
+      const navLinks = header.querySelectorAll<HTMLAnchorElement>(".nav-link");
 
-      dtLinks.forEach((link) => {
+      navLinks.forEach((link) => {
         const href = strip(link.getAttribute("href") || "");
         const active = href === path || (href !== "/" && path.startsWith(href));
-        link.classList.toggle(ACTIVE[0], active);
-        link.classList.toggle(ACTIVE[1], active);
-        link.classList.toggle(INACTIVE_DT[0], !active);
-        link.classList.toggle(INACTIVE_DT[1], !active);
-        if (active) link.setAttribute("aria-current", "page");
-        else link.removeAttribute("aria-current");
-      });
-
-      mbLinks.forEach((link) => {
-        const href = strip(link.getAttribute("href") || "");
-        const active = href === path || (href !== "/" && path.startsWith(href));
-        link.classList.toggle(ACTIVE[0], active);
-        link.classList.toggle(ACTIVE[1], active);
-        link.classList.toggle(INACTIVE_MB[0], !active);
-        link.classList.toggle(INACTIVE_MB[1], !active);
-        link.classList.toggle(INACTIVE_MB[2], !active);
         if (active) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
       });
     }
 
-    // ── Event listeners (bound once) ──────────────────────────────
-
-    // Toggle menu
     btn.addEventListener("click", () => {
       if (isDesktop()) return;
       setMenuOpen(btn.getAttribute("aria-expanded") !== "true");
     });
 
-    // Close on link click inside drawer
     menu.addEventListener("click", (e) => {
       if ((e.target as Element).closest?.("a[href]")) setMenuOpen(false);
     });
 
-    // Escape closes drawer
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
         setMenuOpen(false);
@@ -315,27 +294,20 @@ const { nav } = siteData;
       }
     });
 
-    // Resize to desktop closes drawer
     window.addEventListener("resize", () => {
       if (isDesktop() && btn.getAttribute("aria-expanded") === "true") {
         setMenuOpen(false);
       }
     });
 
-    // ── View Transitions: reset menu & sync active links ──────────
-    // Registered once — persists across navigations because the
-    // header DOM (and therefore this closure) survives transition:persist.
     document.addEventListener("astro:after-swap", () => {
       setMenuOpen(false);
       syncActiveLinks();
     });
 
-    // Initial state
     setMenuOpen(false);
     syncActiveLinks();
   }
 
-  // astro:page-load fires on first load AND after each transition.
-  // The init guard above ensures listeners only bind once.
   document.addEventListener("astro:page-load", initHeader);
 </script>
