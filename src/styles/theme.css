@@ -12,18 +12,21 @@
 
 @theme {
   /* ── Brand Colors ───────────────────────────────────────────────── */
-  --color-primary: #9aa5ff;
-  --color-primary-light: #c2c9ff;
-  --color-primary-fg: #0f1530;
-  --color-accent: #ffd166;
-  --color-accent-fg: #0f1530;
-  --color-background: #0f1530;
+  --color-primary: #094c72;
+  --color-primary-light: #1182c3;
+  --color-primary-fg: #094c72;
+
+  --color-accent: #094c72; /* OK */
+  --color-accent-fg: #ece9e9; /* OK */
+  --color-background: #ece9e9; /* OK */ 
+
   --color-surface: #1b2447;
-  --color-border: #4a56a8;
-  --color-text: #e8ecff;
-  --color-text-muted: #aab2d9;
-  --color-dark: #080c1f;
-  --color-dark-surface: #141b3a;
+  --color-border: #16192e;
+  --color-text: #000000;
+
+  --color-text-muted: #343434;
+  --color-dark: #ece9e9;
+  --color-dark-surface: #094c72;
 
   /* ── Border Radius ──────────────────────────────────────────────── */
   --radius-sm: 0.375rem;
