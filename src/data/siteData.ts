@@ -13,8 +13,8 @@
 
 export const siteData = {
   // ── Business identity ────────────────────────────────────────────────────
-  name: 'Birds On The Grid',
-  url: 'https://example.com',
+  name: 'Birds with Backpacks 🐦🎒',
+  url: 'https://birdswithbackpacks.org',
   locale: 'en_US',
 
   /** Business / contractor license number. Displayed in the header and footer
