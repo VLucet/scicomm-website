@@ -1,6 +1,4 @@
 ---
-import { siteData } from '../data/siteData';
-
 interface Props {
   title?: string;
   description?: string;
@@ -10,34 +8,26 @@ interface Props {
 
 const {
   title = 'Hire me to teach your grad students!',
-  description = 'Contact me today to book a workshop',
+  description = 'Get in touch to book a workshop for your lab, department or conference.',
   buttonText = 'Contact',
   buttonHref = '/contact',
 } = Astro.props;
 ---
 
-<section class="relative overflow-hidden bg-dark/95 py-8 sm:py-8 lg:py-8">
+<section class="border-t border-border/10 bg-dark py-10 sm:py-12">
   <div class="mx-auto max-w-site px-4 text-center sm:px-6">
-    <h2 class="font-heading text-h2 font-bold">
+    <h2 class="text-balance font-heading text-h2 font-bold text-primary">
       {title}
     </h2>
     <p class="mx-auto mt-4 max-w-xl leading-relaxed">
       {description}
     </p>
 
-    <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-      <a
-        href={buttonHref}
-        class="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-8 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        {buttonText}
-      </a>
-      <!-- <a
-        href={`tel:${siteData.phoneForTel}`}
-        class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-2 border-primary-fg/30 px-8 py-3 text-base font-bold text-primary-fg transition-colors hover:border-primary-fg hover:bg-primary-fg/10"
-      >
-        Call{" "}{siteData.phoneFormatted}
-      </a> -->
-    </div>
+    <a
+      href={buttonHref}
+      class="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent px-8 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto"
+    >
+      {buttonText}
+    </a>
   </div>
 </section>

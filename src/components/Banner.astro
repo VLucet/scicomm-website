@@ -15,13 +15,12 @@ const segments = Astro.url.pathname
   }));
 ---
 
-<section class="bg-dark py-4 sm:py-4 lg:py-4">
+<section class="bg-dark pt-4">
   <div class="mx-auto max-w-site px-4 sm:px-6">
-    <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" class="mb-0">
+    <nav aria-label="Breadcrumb">
       <ol class="flex flex-wrap items-center gap-1.5 text-sm text-text-muted">
         <li>
-          <a href="/" class="transition-colors hover:text-white">Home</a>
+          <a href="/" class="transition-colors hover:text-primary">Home</a>
         </li>
         {segments.map(({ label, href, isLast }) => (
           <li class="flex items-center gap-1.5">
@@ -29,17 +28,16 @@ const segments = Astro.url.pathname
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
             {isLast ? (
-              <span aria-current="page" class="text-white">{label}</span>
+              <span aria-current="page" class="font-semibold text-primary">{label}</span>
             ) : (
-              <a href={href} class="transition-colors hover:text-white">{label}</a>
+              <a href={href} class="transition-colors hover:text-primary">{label}</a>
             )}
           </li>
         ))}
       </ol>
     </nav>
 
-    <!-- <h1 class="font-heading text-h1 font-bold uppercase text-primary-fg">
-      {title}
-    </h1> -->
+    <!-- Page title for screen readers and search engines; each page shows its own visible headings. -->
+    <h1 class="sr-only">{title}</h1>
   </div>
 </section>

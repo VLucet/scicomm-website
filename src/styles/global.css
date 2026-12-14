@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "./theme.css";
-@plugin "@tailwindcss/typography";
 
 @layer base {
   html {
@@ -10,25 +9,21 @@
   body {
     font-family: var(--font-body);
     color: var(--color-text);
-    transition: background-color 0.3s;
+    /* Long words and URLs must never push the page wider than the screen. */
+    overflow-wrap: break-word;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Keep the sticky header from covering anchor targets. */
+  :target {
+    scroll-margin-top: 5rem;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     line-height: 1.2;
     color: var(--color-text);
-  }
-
-  .dark body,
-  body.dark-mode {
-    background-color: var(--color-dark);
-    color: var(--color-surface);
-  }
-
-  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
-  body.dark-mode h1, body.dark-mode h2, body.dark-mode h3,
-  body.dark-mode h4, body.dark-mode h5, body.dark-mode h6 {
-    color: var(--color-surface);
   }
 
   @media (prefers-reduced-motion: reduce) {
