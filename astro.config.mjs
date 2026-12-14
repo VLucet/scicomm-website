@@ -13,14 +13,14 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Scope One',
+      name: 'Libre Baskerville',
       cssVariable: '--font-display',
       weights: ['400', '600', '700'],
       styles: ['normal'],
     },
     {
       provider: fontProviders.google(),
-      name: 'Scope One',
+      name: 'Libre Baskerville',
       cssVariable: '--font-body',
       weights: ['400', '500', '700'],
       styles: ['normal'],
