@@ -13,7 +13,7 @@
 
 export const siteData = {
   // ── Business identity ────────────────────────────────────────────────────
-  name: 'Birds with Backpacks 🐦🎒',
+  name: 'Birds with Backpacks',
   url: 'https://birdswithbackpacks.org',
   locale: 'en_US',
 
