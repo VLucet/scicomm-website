@@ -32,7 +32,7 @@ const linkClass =
   <div class="mx-auto grid max-w-site grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12">
 
     <!-- Copy -->
-    <div class="order-2 space-y-6 lg:order-1 lg:space-y-12">
+    <div class="space-y-6 lg:space-y-12">
       <h1
         class="text-balance font-heading text-display font-bold leading-[1.05] tracking-tight text-primary"
         transition:name="hero-heading"
@@ -41,7 +41,7 @@ const linkClass =
       </h1>
 
       <!-- Author / intro -->
-      <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+      <div class="flex flex-row items-start gap-4 sm:items-center sm:gap-6">
         <Image
           src={meSrc}
           alt={meAlt}
@@ -51,14 +51,14 @@ const linkClass =
           class="size-20 shrink-0 rounded-full border-3 border-primary object-cover sm:size-32 lg:size-44"
         />
         <p class="max-w-lg text-lead leading-relaxed text-text-muted">
-          Hi! I'm <strong class="font-bold text-primary">Val</strong>, a PhD student at
-          <a href="https://www.concordia.ca/" target="_blank" rel="noopener noreferrer" class={linkClass}>Concordia University</a>
-          in the
+          Hi! I'm <strong class="font-bold text-primary">Val</strong>, a PhD student at{' '}
+          <a href="https://www.concordia.ca/" target="_blank" rel="noopener noreferrer" class={linkClass}>Concordia University</a>{' '}
+          in the{' '}
           <a href="https://www.pedersenfisherieslab.com" target="_blank" rel="noopener noreferrer" class={linkClass}>Pedersen Movement and Spatial Dynamics lab</a>.
-          I study the <strong class="font-bold text-text">movement ecology and behavior of songbirds migrating through urban areas</strong>
-          using
-          <a href="https://celltracktech.com" target="_blank" rel="noopener noreferrer" class={linkClass}>tiny high-tech backpacks</a>
-          and
+          I study the <strong class="font-bold text-text">movement ecology and behavior of songbirds migrating through urban areas</strong>{' '}
+          using{' '}
+          <a href="https://celltracktech.com" target="_blank" rel="noopener noreferrer" class={linkClass}>tiny high-tech backpacks</a>{' '}
+          and{' '}
           <a href="https://ebird.org" target="_blank" rel="noopener noreferrer" class={linkClass}>community science data</a>.
         </p>
       </div>
@@ -66,7 +66,7 @@ const linkClass =
 
     <!-- Overlapping image bubbles -->
     <div
-      class="relative order-1 mx-auto aspect-square w-full max-w-[280px] sm:max-w-[360px] lg:order-2 lg:max-w-[1000px]"
+      class="relative mx-auto aspect-square w-full max-w-[280px] sm:max-w-[360px] lg:max-w-[1000px]"
       transition:name="hero-image"
     >
       <!-- Main bubble -->
