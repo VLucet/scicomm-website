@@ -14,7 +14,7 @@
 
 export const brand = {
   // ── Site Identity ──────────────────────────────────────────────────────────
-  name: 'Birds with Backpacks 🐦🎒', // alt idea: Birds, Backpacks & Big Cities
+  name: 'Birds with Backpacks 🐦🎒📶', // alt idea: Birds, Backpacks & Big Cities
   name_short: 'Birds with Backpacks - Val. Lucet',
   tagline: 'Birds are on the move. What is shaping their journeys?',
   description: 'Val Lucet, PhD student at Concordia University, studies the movement ecology of songbirds migrating through cities using miniaturized tracking tags and community science data.',

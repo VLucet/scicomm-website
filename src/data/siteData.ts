@@ -22,7 +22,7 @@ export const siteData = {
   license: '',
 
   // ── Contact ──────────────────────────────────────────────────────────────
-  email: 'valentin.lucet@mail.concordia.ca',
+  email: 'val@birdswithbackpacks.org',
   phoneForTel: '',
   phoneFormatted: '',
   address: {
