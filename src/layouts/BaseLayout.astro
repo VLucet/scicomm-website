@@ -1,16 +1,14 @@
 ---
 /**
  * Base layout — wraps every page.
- *
- * Astro 7 features used:
- *  • <Font />         — built-in font optimizer from astro.config.mjs fonts array
- *  • <ClientRouter /> — client-side navigation with CSS transition animations
+ *  • <Font />         — built-in font optimizer (see the fonts array in astro.config.mjs)
+ *  • <ClientRouter /> — client-side navigation with view transitions
  */
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { brand } from '../config/brand';
-import { siteData } from '../data/siteData';
+import { heroImage } from '../config/images';
 
 interface Props {
   title?: string;
@@ -19,15 +17,21 @@ interface Props {
   schema?: Record<string, unknown>;
 }
 
-const {
-  title = brand.name,
-  description = brand.description,
-  image = '/og-image.png',
-  schema,
-} = Astro.props;
+const { title = brand.name, description = brand.description, image, schema } = Astro.props;
 
+const site = Astro.site ?? new URL(brand.url);
 const pageTitle = title === brand.name ? title : `${title} — ${brand.name}`;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? brand.url);
+const canonicalURL = new URL(Astro.url.pathname, site);
+
+// Social share preview: defaults to a 1200×630 crop of the homepage hero photo.
+const defaultShareImage = await getImage({
+  src: heroImage,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpg',
+});
+const shareImageURL = new URL(image ?? defaultShareImage.src, site).href;
 ---
 
 <html lang={brand.locale.split('_')[0]} class="scroll-smooth">
@@ -35,47 +39,38 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? brand.url);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#ece9e9" />
 
     <link rel="canonical" href={canonicalURL} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={brand.author} />
 
     <!-- Open Graph -->
-    <meta property="og:type"        content="website" />
-    <meta property="og:url"         content={canonicalURL} />
-    <meta property="og:title"       content={pageTitle} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image"       content={image} />
-    <meta property="og:locale"      content={brand.locale} />
+    <meta property="og:image" content={shareImageURL} />
+    <meta property="og:image:alt" content="A Hermit Thrush wearing a tiny tracking tag" />
+    <meta property="og:locale" content={brand.locale} />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:title"       content={pageTitle} />
+    <!-- Twitter / X card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image"       content={image} />
+    <meta name="twitter:image" content={shareImageURL} />
 
-    <!-- Favicon -->
+    <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Fonts -->
-    <Font cssVariable="--font-display" preload />
-    <Font cssVariable="--font-body"    preload />
+    <Font cssVariable="--font-body" preload />
 
-    <!-- JSON-LD Structured Data -->
-    {schema && (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    )}
-
-    <!-- FOUC prevention for dark mode -->
-    <script is:inline>
-      (function(){
-        var t = localStorage.getItem('theme');
-        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark-mode');
-        }
-      })();
-    </script>
+    <!-- JSON-LD structured data -->
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 
     <slot name="head" />
     <ClientRouter />
@@ -83,7 +78,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? brand.url);
 
   <body class="flex min-h-screen flex-col bg-background text-text font-body antialiased">
     <a
-      class="sr-only focus:not-sr-only focus:absolute focus:z-[99999] focus:bg-primary focus:text-primary-fg focus:px-4 focus:py-2 focus:rounded-md"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[99999] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-accent-fg"
       href="#main"
     >
       Skip to main content

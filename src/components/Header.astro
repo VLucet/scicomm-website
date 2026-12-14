@@ -5,58 +5,33 @@ import { siteData } from "../data/siteData";
 const { nav } = siteData;
 ---
 
-<header class="sticky top-0 z-50 w-full border-b border-white/10 bg-dark backdrop-blur-sm" transition:persist>
-  <div class="mx-auto flex max-w-site items-center justify-between px-4 py-5 sm:px-6">
-    <div class="flex flex-col gap-2">
-      <a
-        href="/"
-        class="font-heading text-2xl font-bold tracking-wide text transition-opacity hover:opacity-80"
-      >
-        {brand.name}
-      </a>
-    </div>
+<header class="sticky top-0 z-50 w-full border-b border-border/10 bg-dark/95 backdrop-blur-sm" transition:persist>
+  <div class="mx-auto flex max-w-site items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:py-5">
+    <a
+      href="/"
+      class="font-heading text-xl font-bold tracking-wide text-primary transition-opacity hover:opacity-80 sm:text-2xl"
+    >
+      {brand.name}
+    </a>
 
     <!-- Desktop nav -->
-    <nav
-      class="hidden items-center gap-6 lg:flex"
-      aria-label="Primary navigation"
-    >
+    <nav class="hidden items-center gap-6 lg:flex" aria-label="Primary navigation">
       {
         nav.map(({ label, href }) => (
-          <a
-            href={href}
-            class="nav-link py-2 text-lg font-medium transition-colors"
-          >
+          <a href={href} class="nav-link py-2 text-lg font-medium transition-colors">
             {label}
           </a>
         ))
       }
     </nav>
 
-    <!-- Desktop CTA + phone -->
-    <div class="hidden items-center gap-4 lg:flex">
-      {
-        siteData.license && (
-          <span class="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-sm font-medium text-white/80">
-            {siteData.license}
-          </span>
-        )
-      }
-      {siteData.phoneForTel && (
-        <a
-          href={`tel:${siteData.phoneForTel}`}
-          class="text-base font-semibold text-white transition-colors hover:text-white/80"
-        >
-          {siteData.phoneFormatted}
-        </a>
-      )}
-      <a
-        href="/contact"
-        class="inline-flex min-h-12 items-center rounded-md bg-accent px-6 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      >
-        Contact
-      </a>
-    </div>
+    <!-- Desktop CTA -->
+    <a
+      href="/contact"
+      class="hidden min-h-12 items-center rounded-md bg-accent px-6 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:inline-flex"
+    >
+      Contact
+    </a>
 
     <!-- Mobile menu button — CSS-only hamburger/X animation -->
     <button
@@ -64,7 +39,7 @@ const { nav } = siteData;
       type="button"
       aria-expanded="false"
       aria-controls="mobile-menu"
-      class="relative inline-flex min-h-12 min-w-12 items-center justify-center rounded-md hover:bg-white/10 lg:hidden"
+      class="-mr-2 relative inline-flex min-h-12 min-w-12 items-center justify-center rounded-md text-primary hover:bg-primary/10 lg:hidden"
     >
       <span class="sr-only">Toggle menu</span>
       <span class="hamburger-box" aria-hidden="true">
@@ -76,18 +51,14 @@ const { nav } = siteData;
   </div>
 
   <!-- Mobile drawer -->
-  <div
-    id="mobile-menu"
-    class="mobile-drawer"
-    inert
-  >
-    <div class="border-t border-border bg-dark">
-      <nav class="flex flex-col gap-2 px-4 pt-2" aria-label="Mobile navigation">
+  <div id="mobile-menu" class="mobile-drawer" inert>
+    <div class="border-t border-border/15">
+      <nav class="flex flex-col px-4 pt-2 sm:px-6" aria-label="Mobile navigation">
         {
           nav.map(({ label, href }) => (
             <a
               href={href}
-              class="nav-link w-fit py-2.5 text-lg font-medium transition-colors"
+              class="nav-link flex min-h-12 w-fit items-center text-lg font-medium transition-colors"
             >
               {label}
             </a>
@@ -95,29 +66,16 @@ const { nav } = siteData;
         }
       </nav>
 
-      <div class="mt-4 flex flex-col gap-3 border-t border-border pt-4 pb-6">
-        {siteData.phoneForTel && (
-          <a
-            href={`tel:${siteData.phoneForTel}`}
-            class="flex items-center gap-2 px-3 py-2 text-base font-semibold text-text"
-          >
-            {siteData.phoneFormatted}
-          </a>
-        )}
+      <div class="px-4 pt-3 pb-5 sm:px-6">
         <a
           href="/contact"
-          class="mx-3 flex min-h-11 items-center justify-center rounded-md bg-accent px-5 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90"
+          class="flex min-h-12 items-center justify-center rounded-md bg-accent px-5 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90"
         >
           Contact
         </a>
       </div>
     </div>
   </div>
-
-<!-- <div class="mx-auto max-w-site px-4 sm:px-6" aria-hidden="true">
-  <div class="h-[1px] w-full shrink-0 bg-border/80 transform-gpu"></div>
-</div> -->
-
 </header>
 
 <style>
@@ -125,7 +83,7 @@ const { nav } = siteData;
   .nav-link {
     position: relative;
     background-color: transparent;
-    color: var(--color-text-muted, rgba(255, 255, 255, 0.75));
+    color: var(--color-text-muted);
     text-decoration: none;
   }
 
@@ -134,7 +92,7 @@ const { nav } = siteData;
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 2px;
+    bottom: 6px;
     height: 2px;
     background-color: var(--color-accent);
     transform: scaleX(0);

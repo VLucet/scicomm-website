@@ -4,79 +4,55 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Banner from '../components/Banner.astro';
 import { Image } from 'astro:assets';
-import { brand } from '../config/brand';
 import { siteData } from '../data/siteData';
-import { meImage as meImage } from '../config/images';
+import { meImage } from '../config/images';
 
 const { about } = siteData;
-
-interface Props {
-  meSrc?: ImageMetadata | string;
-  meAlt?: string;
-}
-
-const {
-  meSrc = meImage,
-  meAlt= 'Valentin Lucet',
-} = Astro.props;
 ---
 
 <BaseLayout title="About" description="About Val Lucet: ecologist, ornithologist and research software developer studying bird migration through urban areas at Concordia University.">
   <Header slot="header" />
 
-  <Banner title="About" />
+  <Banner title="About Val Lucet" />
 
-  <!-- Story -->
   <section class="py-section">
-    <div class="mx-auto grid max-w-site grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-[20%_1fr] lg:gap-14">
-      <!-- <div class="overflow-hidden rounded-lg shadow-lg"> -->
-        <Image
-          src={meSrc}
-          alt={meAlt}
-          width={200}
-          height={200}
-          class="rounded-full border-2 border-primary object-cover"
-        />
-      <!-- </div> -->
-      <div class="space-y-5">
-        <span class="text-h4 font-bold uppercase tracking-widest text-accent">Val. Lucet, M.Sc.</span>
-        <h2 class="text-h3 font-bold uppercase text-text">Ecologist & Research software developer</h2>
+    <div class="mx-auto grid max-w-site grid-cols-1 items-center gap-6 px-4 sm:grid-cols-[auto_1fr] sm:gap-10 sm:px-6 lg:gap-14">
+      <Image
+        src={meImage}
+        alt="Portrait of Val Lucet"
+        width={240}
+        height={240}
+        loading="eager"
+        class="size-28 rounded-full border-2 border-primary object-cover sm:size-40 lg:size-56"
+      />
+      <div class="space-y-4 sm:space-y-5">
+        <p class="text-h4 font-bold uppercase tracking-widest text-accent">Val Lucet, M.Sc.</p>
+        <h2 class="text-h3 font-bold uppercase text-text">Ecologist &amp; research software developer</h2>
         {about.story.map((paragraph) => (
-          <p class="text-xl leading-relaxed">{paragraph}</p>
+          <p class="text-lg leading-relaxed sm:text-xl">{paragraph}</p>
         ))}
+
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+          {siteData.socials.scholar && (
+            <a
+              href={siteData.socials.scholar}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-6 py-3 font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90"
+            >
+              Publications on Google Scholar
+            </a>
+          )}
+          <a
+            href="/contact"
+            class="inline-flex min-h-12 items-center justify-center rounded-md border-2 border-primary px-6 py-3 font-bold text-primary transition-colors hover:bg-primary/10"
+          >
+            Get in touch
+          </a>
+        </div>
       </div>
     </div>
   </section>
-
-  <!-- Team -->
-  <!-- <section class="bg-surface py-section">
-    <div class="mx-auto max-w-site px-4 sm:px-6">
-      <div class="mx-auto mb-10 max-w-2xl text-center">
-        <span class="text-topper font-bold uppercase tracking-widest text-accent">Our Team</span>
-        <h2 class="mt-2 font-heading text-h2 font-bold uppercase text-text">Meet the crew</h2>
-      </div>
-
-      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {about.team.map(({ name, role, image }) => (
-          <div class="overflow-hidden rounded-lg bg-background shadow-sm">
-            <Image
-              src={image}
-              alt={name}
-              width={400}
-              height={400}
-              loading="lazy"
-              class="aspect-square w-full object-cover"
-            />
-            <div class="p-5">
-              <h3 class="font-heading text-lg font-semibold text-text">{name}</h3>
-              <p class="text-sm text-text-muted">{role}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section> -->
-
 
   <Footer slot="footer" />
 </BaseLayout>

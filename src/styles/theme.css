@@ -6,7 +6,7 @@
  * auto-generates utility classes (bg-primary, text-accent, rounded-md, etc.).
  *
  * Fonts are injected by Astro 7's built-in font optimizer (astro.config.mjs).
- * The --font-body and --font-display variables are available here automatically.
+ * The --font-body variable is available here automatically.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -14,19 +14,18 @@
   /* ── Brand Colors ───────────────────────────────────────────────── */
   --color-primary: #094c72;
   --color-primary-light: #1182c3;
-  --color-primary-fg: #094c72;
 
-  --color-accent: #094c72; /* OK */
-  --color-accent-fg: #ece9e9; /* OK */
-  --color-background: #ece9e9; /* OK */ 
+  --color-accent: #094c72;
+  --color-accent-fg: #ece9e9;
+  --color-background: #ece9e9;
 
   --color-surface: #1b2447;
   --color-border: #16192e;
   --color-text: #000000;
 
   --color-text-muted: #343434;
+  /* Header / footer / banner background (same as the page background). */
   --color-dark: #ece9e9;
-  --color-dark-surface: #094c72;
 
   /* ── Border Radius ──────────────────────────────────────────────── */
   --radius-sm: 0.375rem;
@@ -38,11 +37,11 @@
   --text-topper: clamp(0.75rem, 1.4vw, 0.875rem);
   --text-body: 1rem;
   --text-lead: clamp(1rem, 1.5vw, 1.2rem);
+  --text-h4: clamp(1rem, 1.8vw, 1.25rem);
   --text-h3: clamp(1.25rem, 2.2vw, 1.5rem);
-  --test-custom: clamp(1.50rem, 2.4vw, 1.7rem);
   --text-h2: clamp(1.75rem, 3vw, 2.25rem);
   --text-h1: clamp(2.25rem, 5vw, 3.5rem);
-  --text-display: clamp(2.75rem, 6vw, 4.5rem);
+  --text-display: clamp(2.25rem, 6vw, 4.5rem);
 
   /* ── Spacing / Container ────────────────────────────────────────── */
   --container-site: 80rem;
@@ -51,10 +50,11 @@
 
 /*
  * ── Font wiring ─────────────────────────────────────────────────────────────
- * Astro injects --font-body and --font-display at runtime via the Fonts API.
+ * Astro injects --font-body at runtime via the Fonts API (astro.config.mjs).
+ * Headings and body text share the same family.
  * @theme inline emits var() references without trying to resolve at build time.
  */
 @theme inline {
-  --font-heading: var(--font-display), "Oswald", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-body), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-body), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-body), Georgia, "Times New Roman", serif;
 }
