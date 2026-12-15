@@ -34,21 +34,22 @@ const linkClass =
     <!-- Copy -->
     <div class="space-y-6 lg:space-y-12">
       <h1
-        class="text-balance font-heading text-display font-bold leading-[1.05] tracking-tight text-primary"
+        class="text-balance font-heading text-display font-bold leading[1.25] tracking-tight text-primary"
         transition:name="hero-heading"
       >
         {heading}
       </h1>
 
       <!-- Author / intro -->
-      <div class="flex flex-row items-start gap-4 sm:items-center sm:gap-6">
+    <div class="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
         <Image
           src={meSrc}
           alt={meAlt}
           width={200}
           height={200}
           loading="eager"
-          class="size-20 shrink-0 rounded-full border-3 border-primary object-cover sm:size-32 lg:size-44"
+          densities={[1, 2]}
+          class="size-44 shrink-0 rounded-full border-3 border-primary object-cover"
         />
         <p class="max-w-lg text-lead leading-relaxed text-text-muted">
           Hi! I'm <strong class="font-bold text-primary">Val</strong>, a PhD student at{' '}
@@ -65,12 +66,13 @@ const linkClass =
     </div>
 
     <!-- Overlapping image bubbles -->
+     
     <div
       class="relative mx-auto aspect-square w-full max-w-[280px] sm:max-w-[360px] lg:max-w-[1000px]"
       transition:name="hero-image"
     >
       <!-- Main bubble -->
-      <div class="absolute left-[3%] top-[8%] z-10 size-[85%] overflow-hidden rounded-full border-3 border-primary">
+      <div class="absolute left-[3%] top-[0%] z-10 size-[95%] overflow-hidden rounded-full border-3 border-primary">
         <Image
           src={imageSrc}
           alt={imageAlt}
@@ -82,7 +84,7 @@ const linkClass =
         />
       </div>
 
-      <!-- Top-right bubble -->
+      <!-- Top-right bubble
       <div class="absolute right-0 top-0 z-20 size-[35%] overflow-hidden rounded-full border-3 border-primary">
         <Image
           src={mtlSrc}
@@ -91,9 +93,9 @@ const linkClass =
           sizes="(min-width: 1024px) 18vw, 130px"
           class="size-full object-cover"
         />
-      </div>
+      </div> -->
 
-      <!-- Bottom-right bubble -->
+      <!-- Bottom-right bubble
       <div class="absolute bottom-0 right-0 z-20 size-[35%] overflow-hidden rounded-full border-3 border-primary">
         <Image
           src={tracksSrc}
@@ -102,7 +104,8 @@ const linkClass =
           sizes="(min-width: 1024px) 18vw, 130px"
           class="size-full object-cover"
         />
-      </div>
+      </div> -->
+
     </div>
   </div>
 </section>

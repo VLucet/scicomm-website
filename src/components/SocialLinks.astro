@@ -1,0 +1,27 @@
+---
+import { siteData } from '../data/siteData';
+
+const links = [
+  { label: 'GitHub', href: siteData.socials.github },
+  { label: 'Bluesky', href: siteData.socials.bluesky },
+  { label: 'Google Scholar', href: siteData.socials.scholar },
+  { label: 'ORCID', href: siteData.socials.orcid },
+  { label: 'eBird', href: siteData.socials.ebird },
+  { label: 'StoryGraph', href: siteData.socials.storygraph },
+].filter((link) => link.href);
+---
+
+<ul class="flex flex-wrap gap-x-6">
+  {links.map(({ label, href }) => (
+    <li>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4 transition-opacity hover:opacity-70"
+      >
+        {label}
+      </a>
+    </li>
+  ))}
+</ul>

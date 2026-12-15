@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Banner from '../components/Banner.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { Image } from 'astro:assets';
 import { siteData } from '../data/siteData';
 import { meImage } from '../config/images';
@@ -31,6 +32,10 @@ const { about } = siteData;
         {about.story.map((paragraph) => (
           <p class="text-lg leading-relaxed sm:text-xl">{paragraph}</p>
         ))}
+
+        <h3 class="pt-2 text-h4 font-bold  text-text">Outside the lab</h3>
+        <p class="text-lg leading-relaxed sm:text-xl">{about.outsideScience}</p>
+        <SocialLinks />
 
         <div class="flex flex-col gap-3 pt-2 sm:flex-row">
           {siteData.socials.scholar && (
