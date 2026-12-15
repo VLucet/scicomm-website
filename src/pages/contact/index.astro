@@ -15,135 +15,44 @@ import { siteData } from "../../data/siteData";
   <Banner title="Contact Me" />
 
   <section class="py-section">
-    <div
-      class="mx-auto grid max-w-site grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:gap-14"
-    >
-      <!-- Form -->
-      <div class="lg:col-span-3">
+    <div class="mx-auto max-w-site space-y-10 px-4 sm:px-6">
+      <div>
         <h2 class="font-heading text-h2 font-bold uppercase text-text">
-          Send me a message
+          Email me
         </h2>
-        <p class="mt-2 mb-8 text-text-muted">
-          Fill out the form below and I&rsquo;ll get back to you ASAP.
+        <p class="mt-2 text-text-muted">
+          The best way to reach me is by email, and I&rsquo;ll get back to you ASAP.
         </p>
-
-        <form
-          name="contact"
-          method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-          action="/contact/success"
-          class="flex flex-col gap-5"
+        <a
+          href={`mailto:${siteData.email}`}
+          class="mt-4 inline-block break-all text-lg font-medium text-primary underline underline-offset-4 transition-opacity hover:opacity-80"
         >
-          <input type="hidden" name="form-name" value="contact" />
-          <p class="hidden" aria-hidden="true">
-            <label
-              >Leave this empty: <input
-                name="bot-field"
-                tabindex="-1"
-                autocomplete="off"
-              /></label
-            >
-          </p>
-
-          <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-text"
-              >Name{" "}<span class="text-accent" aria-hidden="true">*</span
-              ></span
-            >
-            <input
-              type="text"
-              name="name"
-              required
-              autocomplete="name"
-              class="min-h-11 rounded-md border border-border/40 bg-white/60 px-4 py-2.5 text-text transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-            />
-          </label>
-
-          <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-text"
-              >Email{" "}<span class="text-accent" aria-hidden="true">*</span
-              ></span
-            >
-            <input
-              type="email"
-              name="email"
-              required
-              autocomplete="email"
-              class="min-h-11 rounded-md border border-border/40 bg-white/60 px-4 py-2.5 text-text transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-            />
-          </label>
-
-          <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-text">Phone <span class="font-normal text-text-muted">(optional)</span></span>
-            <input
-              type="tel"
-              name="phone"
-              autocomplete="tel"
-              inputmode="tel"
-              class="min-h-11 rounded-md border border-border/40 bg-white/60 px-4 py-2.5 text-text transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-            />
-          </label>
-
-          <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-text"
-              >Message{" "}<span class="text-accent" aria-hidden="true">*</span
-              ></span
-            >
-            <textarea
-              name="message"
-              rows="5"
-              required
-              class="min-h-30 rounded-md border border-border/40 bg-white/60 px-4 py-2.5 text-text transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-y"
-            ></textarea>
-          </label>
-
-          <button
-            type="submit"
-            class="mt-2 inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-md sm:w-auto sm:self-start bg-accent px-8 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Send Message
-          </button>
-        </form>
+          {siteData.email}
+        </a>
       </div>
 
-      <!-- Contact info sidebar -->
-      <aside class="space-y-6 border-t border-border/15 pt-8 lg:col-span-2 lg:border-t-0 lg:pt-0">
-
-        <div>
-          <h3 class="font-heading text-lg font-semibold text-text">Email Me</h3>
-          <a
-            href={`mailto:${siteData.email}`}
-            class="mt-1 block font-medium text-primary underline underline-offset-4 transition-opacity hover:opacity-80"
-          >
-            {siteData.email}
-          </a>
-        </div>
-
-        <div>
-          <h3 class="font-heading text-lg font-semibold text-text">The Lab</h3>
-          <a
-            href={siteData.address.mapLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-1 block text-text-muted transition-colors hover:text-text"
-          >
-            {siteData.address.lineOne}<br />
-            {
-              siteData.address.lineTwo && (
-                <>
-                  {siteData.address.lineTwo}
-                  <br />
-                </>
-              )
-            }
-            {siteData.address.city}, {siteData.address.state}{" "}{
-              siteData.address.zip
-            }
-          </a>
-        </div>
-
-      </aside>
+      <div class="border-t border-border/15 pt-8">
+        <h3 class="font-heading text-lg font-semibold text-text">The Lab</h3>
+        <a
+          href={siteData.address.mapLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-1 inline-block text-text-muted transition-colors hover:text-text"
+        >
+          {siteData.address.lineOne}<br />
+          {
+            siteData.address.lineTwo && (
+              <>
+                {siteData.address.lineTwo}
+                <br />
+              </>
+            )
+          }
+          {siteData.address.city}, {siteData.address.state}{" "}{
+            siteData.address.zip
+          }
+        </a>
+      </div>
     </div>
   </section>
 
