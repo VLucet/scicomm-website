@@ -8,10 +8,10 @@ const { nav, address } = siteData;
 
 <footer class="border-t border-border/10 bg-dark text-text-muted" transition:persist>
   <div class="mx-auto max-w-site px-4 py-8 sm:px-6 lg:py-10">
-    <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-3">
 
       <!-- Brand -->
-      <div class="col-span-2 lg:col-span-2">
+      <div class="col-span-2 lg:col-span-1">
         <a href="/" class="font-heading text-lg font-bold tracking-wide text-primary">
           {brand.name}
         </a>
@@ -21,7 +21,7 @@ const { nav, address } = siteData;
       <!-- Site links -->
       <nav class="col-span-2 sm:col-span-1" aria-label="Footer navigation">
         <h2 class="text-sm font-bold uppercase tracking-wider text-primary">Explore</h2>
-        <ul class="mt-2 flex flex-wrap gap-x-5 text-sm sm:block">
+        <ul class="mt-2 grid w-fit grid-cols-2 gap-x-8 text-sm">
           {nav.map(({ label, href }) => (
             <li>
               <a href={href} class="footer-nav-link inline-flex min-h-10 items-center transition-colors hover:text-accent">
